@@ -7,9 +7,9 @@
  *
  * @wordpress-plugin
  * Plugin Name: DC23 Software Downloads
- * Version: 0.10.0
+ * Version: 0.11.0
  * Description: Add structured markup related to Easy Digital Downloads in your WordPress website.
- * Requires at least: 6.2
+ * Requires at least: 6.8
  * Requires PHP: 8.1
  * Requires Plugins: wordpress-seo,easy-digital-downloads
  * Author: Dennis Claassen
