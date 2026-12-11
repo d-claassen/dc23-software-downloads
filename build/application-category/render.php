@@ -1,4 +1,7 @@
 <?php
+/**
+ * @var WP_Block $block The block being rendered.
+ */
 $categories = [
     'GameApplication'               => 'Game application',
 	'SocialNetworkingApplication'   => 'Social networking application',

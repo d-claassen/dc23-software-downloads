@@ -13,7 +13,7 @@ final class Offer_Schema_Integration {
 	 * Filter the structured data for a single price offer.
      *
      * @param array<string, string|array> $offer_piece Structured data for a single price offer.
-     * @param EDD_Download                $download    Download object.
+     * @param \EDD_Download               $download    Download object.
      */
     public function upgrade_price_to_price_specification( $offer_piece, $download ) {
         if ( ! is_array( $offer_piece ) ) {

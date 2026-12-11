@@ -32,7 +32,7 @@ class SoftwareApp extends Abstract_Schema_Piece {
 	/**
 	 * Render a software app of the download.
 	 *
-	 * @return array<list<string, mixed>>
+	 * @return list<array<string, mixed>>
 	 */
 	public function generate() {
 		$graph = [];
@@ -46,7 +46,7 @@ class SoftwareApp extends Abstract_Schema_Piece {
 	 * Generate a SoftwareApplication piece.
 	 *
 	 *
-	 * @return array<sting, mixed>
+	 * @return array<string, mixed>
 	 */
         protected function generate_software_app(): array {
                 $download_id = $this->context->indexable->object_id;

@@ -62,7 +62,7 @@ class ReturnPolicy extends Abstract_Schema_Piece {
 	/**
 	 * Render a return policy for all possible variations of the download.
 	 *
-	 * @return array<list<string, mixed>>
+	 * @return list<array<string, mixed>>
 	 */
 	public function generate() {
 		$graph = [];
@@ -76,7 +76,7 @@ class ReturnPolicy extends Abstract_Schema_Piece {
 	 * Generate a ReturnPolicy piece.
 	 *
 	 *
-	 * @return array<sting, mixed>
+	 * @return array<string, mixed>
 	 */
                 protected function generate_return_policy(): array {
 		$id = $this->context->canonical . '#/schema/return-policy/' . \esc_attr( $this->context->indexable->object_id );

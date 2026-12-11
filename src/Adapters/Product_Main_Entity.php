@@ -81,7 +81,12 @@ final class Product_Main_Entity implements Main_Entity {
 		}
 
 		$download_id = (int) $download->ID;
-		$indexable = \YoastSEO()->meta->for_post( $download_id )->context->indexable;
+		$meta = \YoastSEO()->meta->for_post( $download_id );
+		if ( $meta === false ) {
+			return $data;
+		}
+
+		$indexable = $meta->indexable;
 		if ( $indexable === null ) {
 			return $data;
 		}

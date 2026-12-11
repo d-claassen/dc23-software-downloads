@@ -13,7 +13,7 @@ final class Person_Schema_Integration {
 	 * Support person.
 		*
 		* @param array<string, mixed> $organization_piece
-		* @param WPSEO_Schema_Context $context
+		* @param \Yoast\WP\SEO\Context\Meta_Tags_Context $context
 		*
 		* @return array<string, mixed>
 		*/

@@ -46,13 +46,13 @@ final class ReturnPolicy_Schema_Integration {
     /**
      * Adds a return policy graph piece to the schema collector.
      *
-     * @param list<Abstract_Schema_Piece>  $pieces  The current graph pieces.
-     * @param Meta_Tags_Context $context The current context.
+     * @param list<\Yoast\WP\SEO\Generators\Schema\Abstract_Schema_Piece> $pieces  The current graph pieces.
+     * @param \Yoast\WP\SEO\Context\Meta_Tags_Context                       $context The current context.
      *
-     * @return list<Abstract_Schema_Piece> The graph pieces.
+     * @return list<\Yoast\WP\SEO\Generators\Schema\Abstract_Schema_Piece> The graph pieces.
      */
     public function add_product_return_policy( $pieces, $context ) {
-       $pieces[] = new Generators\Schema\ReturnPolicy( $context );
+       $pieces[] = new Generators\Schema\ReturnPolicy();
     
        return $pieces;
     }
@@ -60,8 +60,8 @@ final class ReturnPolicy_Schema_Integration {
 	/**
 	 * Filter the structured data for a single price offer.
      *
-     * @param array        $offer   Structured data for a single price offer.
-     * @param EDD_Download $download Download object.
+     * @param array         $offer_piece Structured data for a single price offer.
+     * @param \EDD_Download $download    Download object.
      */
     public function extend_offer_with_return_policy( $offer_piece, $download ) {
         $context = \YoastSEO()->meta->for_current_page();
@@ -81,14 +81,14 @@ final class ReturnPolicy_Schema_Integration {
     /**
 	 * Filter the structured data for a variably price offer.
      *
-     * @param array        $offer   Structured data for a variable price offer.
-     * @param EDD_Download $download Download object.
+     * @param array         $offer_pieces Structured data for the variable price offers.
+     * @param \EDD_Download $download     Download object.
      */
     public function extend_variable_offer_with_return_policy( $offer_pieces, $download ) {
         $context = \YoastSEO()->meta->for_current_page();
                 
         if ( ! $this->has_custom_refunds( $download, $context ) ) {
-            return $offer_piece;
+            return $offer_pieces;
         }
 
         $returnPolicyId = $context->canonical . '#/schema/return-policy/' . $download->ID;

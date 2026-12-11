@@ -12,7 +12,7 @@ final class Product_Schema_Integration {
 	 * Product schema graph.
 	 *
 	 * @param array<string, mixed> $webpage_piece
-	 * @param WPSEO_Schema_Context $context
+	 * @param \Yoast\WP\SEO\Context\Meta_Tags_Context $context
 	 *
 	 * @return array<string, mixed>
 	 */
